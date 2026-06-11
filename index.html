@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기기능사 필기 암기노트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;padding:1rem}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin-bottom:1rem;color:#1a1a1a}
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{padding:7px 14px;border-radius:20px;border:1px solid #ccc;background:#fff;color:#555;font-size:13px;cursor:pointer;transition:all .15s}
+.tab.active{background:#2c2c2a;color:#fff;border-color:#2c2c2a;font-weight:500}
+.section{display:none}
+.section.active{display:block}
+.card{background:#fff;border:1px solid #e0dfd8;border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.card-title{font-size:14px;font-weight:500;color:#666;margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+.card-title i{font-size:16px}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.formula-box{background:#f5f4f0;border-radius:8px;padding:.75rem 1rem;text-align:center}
+.formula-box .name{font-size:12px;color:#888;margin-bottom:4px}
+.formula-box .val{font-size:13px;font-weight:500;color:#1a1a1a;font-family:monospace}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:5px 11px;border-radius:8px;font-weight:500}
+.tag-blue{background:#E6F1FB;color:#0C447C}
+.tag-teal{background:#E1F5EE;color:#085041}
+.tag-amber{background:#FAEEDA;color:#633806}
+.tag-coral{background:#FAECE7;color:#4A1B0C}
+.tag-purple{background:#EEEDFE;color:#3C3489}
+.tag-green{background:#EAF3DE;color:#27500A}
+.tag-red{background:#FCEBEB;color:#791F1F}
+.tag-gray{background:#F1EFE8;color:#444441}
+.tag-pink{background:#FBEAF0;color:#4B1528}
+table{width:100%;font-size:13px;border-collapse:collapse}
+td{padding:6px 8px;border-bottom:1px solid #eee;color:#1a1a1a;vertical-align:top}
+td:first-child{color:#666;white-space:nowrap;width:42%}
+tr:last-child td{border-bottom:none}
+.law-block{border-left:3px solid #7F77DD;padding:.5rem .75rem;margin:.5rem 0}
+.law-block .law-title{font-size:13px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.law-block .law-body{font-size:13px;color:#1a1a1a;font-family:monospace}
+.num-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;font-size:13px}
+.num-item:last-child{border-bottom:none}
+.num-item .num-key{color:#666}
+.num-item .num-val{font-weight:500;font-family:monospace;color:#1a1a1a}
+.step-item{display:flex;gap:10px;padding:.5rem 0;border-bottom:1px solid #eee;font-size:13px}
+.step-item:last-child{border-bottom:none}
+.step-num{width:22px;height:22px;border-radius:50%;background:#EEEDFE;color:#534AB7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.section-header{font-size:15px;font-weight:500;color:#1a1a1a;margin:1rem 0 .5rem;padding-left:2px;border-left:3px solid #7F77DD;padding-left:8px}
+/* 퀴즈 */
+.quiz-item{border:1px solid #e0dfd8;border-radius:10px;padding:1rem;margin-bottom:.75rem;background:#fff}
+.quiz-q{font-size:14px;font-weight:500;margin-bottom:.75rem;color:#1a1a1a}
+.quiz-q .qnum{display:inline-block;background:#EEEDFE;color:#534AB7;border-radius:6px;padding:1px 7px;font-size:12px;margin-right:6px}
+.quiz-opts{display:flex;flex-direction:column;gap:6px}
+.quiz-opt{padding:7px 12px;border-radius:8px;border:1px solid #ddd;background:#fafaf8;font-size:13px;cursor:pointer;transition:all .15s;text-align:left}
+.quiz-opt:hover{background:#f0efe8;border-color:#aaa}
+.quiz-opt.correct{background:#EAF3DE;border-color:#639922;color:#27500A;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.quiz-feedback{margin-top:.6rem;font-size:12px;color:#666;display:none;padding:.5rem .75rem;background:#f5f4f0;border-radius:6px}
+.quiz-feedback.show{display:block}
+.quiz-score{text-align:center;padding:1rem;font-size:15px;font-weight:500;color:#534AB7}
+.quiz-reset{display:block;margin:.5rem auto 0;padding:7px 20px;border-radius:20px;border:1px solid #7F77DD;background:#EEEDFE;color:#534AB7;font-size:13px;cursor:pointer}
+/* 2col */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:500px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>⚡ 전기기능사 필기 암기노트</h1>
+<div class="tab-bar">
+  <button class="tab active" onclick="show('전기이론',this)">⚡ 전기이론</button>
+  <button class="tab" onclick="show('교류심화',this)">〜 교류심화</button>
+  <button class="tab" onclick="show('전기기기',this)">🔧 전기기기</button>
+  <button class="tab" onclick="show('전기설비',this)">🏗 전기설비</button>
+  <button class="tab" onclick="show('설비심화',this)">⚙️ 설비심화</button>
+  <button class="tab" onclick="show('공구측정',this)">🔨 공구·측정</button>
+  <button class="tab" onclick="show('시퀀스',this)">🔁 시퀀스</button>
+  <button class="tab" onclick="show('숫자암기',this)">🔢 숫자암기</button>
+  <button class="tab" onclick="show('벼락치기',this)">🚀 벼락치기</button>
+  <button class="tab" onclick="show('퀴즈',this)">📝 예상문제</button>
+</div>
+
+<!-- ===== 전기이론 ===== -->
+<div class="section active" id="sec-전기이론">
+  <div class="section-header">직류 회로</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-math-function"></i> 핵심 공식</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">옴의 법칙</div><div class="val">I = V / R</div></div>
+      <div class="formula-box"><div class="name">줄의 법칙 (J)</div><div class="val">H = I²Rt</div></div>
+      <div class="formula-box"><div class="name">줄의 법칙 (cal)</div><div class="val">Q = 0.24I²Rt</div></div>
+      <div class="formula-box"><div class="name">직렬 저항</div><div class="val">R = R1+R2+…</div></div>
+      <div class="formula-box"><div class="name">병렬 저항</div><div class="val">1/R = 1/R1+…</div></div>
+      <div class="formula-box"><div class="name">전력</div><div class="val">P = VI = I²R = V²/R</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-git-branch"></i> 키르히호프 법칙</div>
+    <div class="law-block"><div class="law-title">제1법칙 (전류 법칙, KCL)</div><div class="law-body">접속점에서 들어온 전류 = 나간 전류</div></div>
+    <div class="law-block"><div class="law-title">제2법칙 (전압 법칙, KVL)</div><div class="law-body">폐회로에서 전압강하의 합 = 전원전압의 합</div></div>
+  </div>
+  <div class="section-header">정전기 &amp; 콘덴서</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-bolt"></i> 공식</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">쿨롱의 법칙</div><div class="val">F = kQ1Q2/r²</div></div>
+      <div class="formula-box"><div class="name">정전용량</div><div class="val">Q = CV</div></div>
+      <div class="formula-box"><div class="name">정전에너지</div><div class="val">W = CV²/2</div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>직렬 콘덴서</td><td>1/C = 1/C1 + 1/C2 (전체 용량 감소)</td></tr>
+        <tr><td>병렬 콘덴서</td><td>C = C1 + C2 (전체 용량 증가)</td></tr>
+        <tr><td>비유전율 ↑</td><td>정전용량 증가</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">자기 &amp; 전자유도</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-magnet"></i> 자성체 분류 — 철니코 암기!</div>
+    <div class="tag-list">
+      <span class="tag tag-coral">강자성체 — 철, 니켈, 코발트</span>
+      <span class="tag tag-teal">상자성체 — 알루미늄, 플라티넘</span>
+      <span class="tag tag-gray">반자성체 — 구리, 테플론</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-arrows-exchange"></i> 유도 법칙</div>
+    <div class="law-block"><div class="law-title">패러데이 법칙</div><div class="law-body">자기장 변화 → 유도기전력 발생</div></div>
+    <div class="law-block"><div class="law-title">렌츠의 법칙</div><div class="law-body">유도기전력 방향 = 자기장 변화를 방해하는 방향</div></div>
+    <div class="law-block"><div class="law-title">플레밍의 왼손 법칙</div><div class="law-body">전동기 원리 — 전류·자기장 → 힘의 방향</div></div>
+    <div class="law-block"><div class="law-title">플레밍의 오른손 법칙</div><div class="law-body">발전기 원리 — 운동·자기장 → 기전력 방향</div></div>
+  </div>
+</div>
+
+<!-- ===== 교류 심화 ===== -->
+<div class="section" id="sec-교류심화">
+  <div class="section-header">교류 기본</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-wave-square"></i> 실효값 · 최댓값</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">최댓값 → 실효값</div><div class="val">V = Vm / √2</div></div>
+      <div class="formula-box"><div class="name">평균값</div><div class="val">Va = 2Vm / π</div></div>
+      <div class="formula-box"><div class="name">파형률</div><div class="val">실효값 / 평균값</div></div>
+      <div class="formula-box"><div class="name">파고율</div><div class="val">최댓값 / 실효값</div></div>
+    </div>
+  </div>
+  <div class="section-header">R·L·C 회로</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-circuit-resistor"></i> 리액턴스</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">유도 리액턴스 XL</div><div class="val">XL = 2πfL [Ω]</div></div>
+      <div class="formula-box"><div class="name">용량 리액턴스 XC</div><div class="val">XC = 1/2πfC [Ω]</div></div>
+      <div class="formula-box"><div class="name">임피던스</div><div class="val">Z = √(R²+(XL-XC)²)</div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>저항 R</td><td>전압·전류 동위상</td></tr>
+        <tr><td>인덕터 L</td><td>전류가 전압보다 90° 뒤짐</td></tr>
+        <tr><td>콘덴서 C</td><td>전류가 전압보다 90° 앞섬</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">역률 &amp; 위상</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-angle"></i> 역률</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">역률 cosθ</div><div class="val">P / S = R / Z</div></div>
+      <div class="formula-box"><div class="name">유효전력 P</div><div class="val">VIcosθ [W]</div></div>
+      <div class="formula-box"><div class="name">무효전력 Q</div><div class="val">VIsinθ [Var]</div></div>
+      <div class="formula-box"><div class="name">피상전력 S</div><div class="val">VI [VA]</div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>역률 = 1</td><td>순저항 회로, 에너지 손실 없음</td></tr>
+        <tr><td>역률 낮음</td><td>전력 손실 증가, 콘덴서로 개선</td></tr>
+        <tr><td>역률 개선</td><td>콘덴서(진상) 병렬 연결</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">공진 회로</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-radio"></i> 공진 조건</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">공진 주파수</div><div class="val">f0 = 1/2π√LC</div></div>
+      <div class="formula-box"><div class="name">공진 조건</div><div class="val">XL = XC</div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>직렬공진</td><td>임피던스 최소, 전류 최대</td></tr>
+        <tr><td>병렬공진</td><td>임피던스 최대, 전류 최소</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">3상 회로</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-topology-star-3"></i> 3상 결선</div>
+    <div class="row2">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title" style="color:#0C447C">Y 결선 (성형)</div>
+        <table>
+          <tr><td>선간전압</td><td>√3 × 상전압</td></tr>
+          <tr><td>선전류</td><td>= 상전류</td></tr>
+        </table>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title" style="color:#085041">Δ 결선 (삼각형)</div>
+        <table>
+          <tr><td>선간전압</td><td>= 상전압</td></tr>
+          <tr><td>선전류</td><td>√3 × 상전류</td></tr>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>3상 유효전력</td><td>P = √3 × VL × IL × cosθ [W]</td></tr>
+        <tr><td>3상 피상전력</td><td>S = √3 × VL × IL [VA]</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 전기기기 ===== -->
+<div class="section" id="sec-전기기기">
+  <div class="section-header">직류기</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-engine"></i> 직류기 구조</div>
+    <div class="tag-list">
+      <span class="tag tag-blue">계자 — 자기장 생성</span>
+      <span class="tag tag-teal">전기자 — 전력 발생/회전</span>
+      <span class="tag tag-amber">정류자 — 교류→직류 변환</span>
+      <span class="tag tag-gray">브러시 — 정류자와 외부회로 연결</span>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>분권 전동기</td><td>계자·전기자 병렬, 속도 안정</td></tr>
+        <tr><td>직권 전동기</td><td>계자·전기자 직렬, 기동 토크 최대</td></tr>
+        <tr><td>복권 전동기</td><td>분권 + 직권 혼합</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">동기기</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-math-function"></i> 동기속도</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">동기속도</div><div class="val">Ns = 120f / p</div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>극수 증가</td><td>속도 감소</td></tr>
+        <tr><td>주파수 증가</td><td>속도 증가</td></tr>
+        <tr><td>제동권선</td><td>난조 방지, 기동 토크 보조</td></tr>
+        <tr><td>동기조상기</td><td>무효전력 조절, 역률 개선</td></tr>
+        <tr><td>난조 원인</td><td>부하 급변, 관성 모멘트 부족</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">변압기</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-transform"></i> 변압기 핵심</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">권수비</div><div class="val">a = N1/N2 = V1/V2</div></div>
+      <div class="formula-box"><div class="name">전류비</div><div class="val">I1/I2 = N2/N1</div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>철손 (무부하손)</td><td>와류손 + 히스테리시스손</td></tr>
+        <tr><td>와류손 방지</td><td>성층철심</td></tr>
+        <tr><td>히스테리시스 방지</td><td>규소강판</td></tr>
+        <tr><td>동손 (부하손)</td><td>권선 저항 I²R 손실</td></tr>
+        <tr><td>콘서베이터</td><td>절연유 팽창 조절</td></tr>
+        <tr><td>부흘츠 계전기</td><td>내부 고장 검출</td></tr>
+        <tr><td>최대효율 조건</td><td>철손 = 동손</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">유도기</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-rotate"></i> 유도전동기</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">슬립 s</div><div class="val">s = (Ns-N)/Ns</div></div>
+      <div class="formula-box"><div class="name">회전속도</div><div class="val">N = Ns(1-s)</div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>Y-Δ 기동</td><td>기동전류 1/3로 감소</td></tr>
+        <tr><td>기동보상기</td><td>단권변압기로 전압 낮춰 기동</td></tr>
+        <tr><td>속도 제어</td><td>주파수 제어 / 극수 변환 / 전압 제어</td></tr>
+        <tr><td>슬립 범위</td><td>전동기: 0 &lt; s &lt; 1</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">전동기 보호 장치</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-shield-check"></i> 보호 장치 종류</div>
+    <table>
+      <tr><td>열동계전기 (OCR)</td><td>과부하 전류로 인한 과열 보호</td></tr>
+      <tr><td>전자접촉기 (MC)</td><td>전동기 기동·정지 제어</td></tr>
+      <tr><td>배선용 차단기 (MCCB)</td><td>단락·과부하 보호</td></tr>
+      <tr><td>퓨즈</td><td>단락전류 차단 (한 번 끊어지면 교체)</td></tr>
+      <tr><td>서미스터 (PTC)</td><td>권선 온도 과상승 보호</td></tr>
+    </table>
+  </div>
+  <div class="section-header">반도체</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-circuit-diode"></i> 소자 특징</div>
+    <table>
+      <tr><td>다이오드</td><td>PN 접합 — 단방향 전류, 정류작용</td></tr>
+      <tr><td>SCR (사이리스터)</td><td>PNPN 구조 — 게이트 신호로 대전류 제어</td></tr>
+      <tr><td>트랜지스터 BJT</td><td>NPN/PNP — 증폭·스위칭</td></tr>
+      <tr><td>제너 다이오드</td><td>역방향 정전압 특성 — 전압 안정화</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 전기설비 ===== -->
+<div class="section" id="sec-전기설비">
+  <div class="section-header">전압 구분 (KEC)</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-topology-star"></i> 암기 핵심 — 직류 1.5 / 교류 1 / 고압 7</div>
+    <div class="tag-list">
+      <span class="tag tag-green">저압 — DC 1.5kV 이하 / AC 1kV 이하</span>
+      <span class="tag tag-amber">고압 — DC·AC 7kV 이하</span>
+      <span class="tag tag-red">특고압 — 7kV 초과</span>
+    </div>
+  </div>
+  <div class="section-header">전선 약호</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-cable"></i> 전선 종류 약호</div>
+    <table>
+      <tr><td>OW</td><td>옥외용 비닐절연전선</td></tr>
+      <tr><td>DV</td><td>인입용 비닐절연전선</td></tr>
+      <tr><td>VV</td><td>비닐절연 비닐시스 케이블</td></tr>
+      <tr><td>CV</td><td>가교폴리에틸렌 비닐시스 케이블</td></tr>
+      <tr><td>EV</td><td>가교폴리에틸렌 절연 케이블</td></tr>
+      <tr><td>HIV</td><td>내열용 비닐절연전선 (60°C)</td></tr>
+      <tr><td>IV</td><td>600V 비닐절연전선 (옥내용)</td></tr>
+      <tr><td>FR-CV</td><td>난연 가교폴리에틸렌 케이블</td></tr>
+    </table>
+  </div>
+  <div class="section-header">전선 색상 — 갈검회 파 녹노</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-palette"></i> KEC 전선 색상</div>
+    <div class="tag-list">
+      <span class="tag tag-amber">L1 — 갈색</span>
+      <span class="tag tag-gray">L2 — 검은색</span>
+      <span class="tag tag-gray">L3 — 회색</span>
+      <span class="tag tag-blue">N — 파란색</span>
+      <span class="tag tag-green">PE — 녹색-노란색</span>
+    </div>
+  </div>
+  <div class="section-header">접지 시스템 (KEC)</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-arrow-down-circle"></i> 접지 종류</div>
+    <table>
+      <tr><td>TN 계통</td><td>전원측 접지, 기기 노출부를 중성선에 연결</td></tr>
+      <tr><td>TT 계통</td><td>전원측 접지, 기기 노출부 별도 접지</td></tr>
+      <tr><td>IT 계통</td><td>전원 비접지, 기기 노출부 접지</td></tr>
+      <tr><td>단독 접지</td><td>각 기기별 독립 접지</td></tr>
+      <tr><td>공통 접지</td><td>여러 기기 공통 접지극 사용</td></tr>
+      <tr><td>통합 접지</td><td>전기·통신·피뢰 일체 통합</td></tr>
+    </table>
+    <div style="margin-top:.75rem">
+      <table>
+        <tr><td>접지극 매설 깊이</td><td>지하 75cm 이상</td></tr>
+        <tr><td>피뢰기 접지저항</td><td>10Ω 이하</td></tr>
+        <tr><td>ELB 정격감도전류</td><td>30mA 이하</td></tr>
+        <tr><td>ELB 설치 대상</td><td>50V 초과 금속제 외함 기기</td></tr>
+        <tr><td>SELV/PELV 절연저항</td><td>0.5MΩ 이상</td></tr>
+        <tr><td>500V 이하 절연저항</td><td>1.0MΩ 이상</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="section-header">배선 공사</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-tools"></i> 지지점 거리 &amp; 두께</div>
+    <table>
+      <tr><td>금속관 지지점</td><td>2m 이하 / 콘크리트 1.2mm 이상</td></tr>
+      <tr><td>PVC관 지지점</td><td>1.5m 이하 / 두께 2mm 이상</td></tr>
+      <tr><td>금속덕트 지지점</td><td>3m 이하 / 폭 40mm 이상</td></tr>
+      <tr><td>트위스트 접속</td><td>6mm² 이하</td></tr>
+      <tr><td>브리타니아 접속</td><td>10mm² 이상</td></tr>
+      <tr><td>가요전선관</td><td>굴곡 개소 사용, 제2종 금속제</td></tr>
+    </table>
+  </div>
+  <div class="section-header">조명 설계</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-bulb"></i> 조명 공식</div>
+    <div class="formula-grid">
+      <div class="formula-box"><div class="name">광속 [lm]</div><div class="val">F</div></div>
+      <div class="formula-box"><div class="name">광도 [cd]</div><div class="val">I</div></div>
+      <div class="formula-box"><div class="name">조도 [lx]</div><div class="val">E = I/R²·cosθ</div></div>
+      <div class="formula-box"><div class="name">실지수</div><div class="val">K = XY/H(X+Y)</div></div>
+      <div class="formula-box"><div class="name">소요 등수</div><div class="val">N = EAD/FU</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 설비 심화 ===== -->
+<div class="section" id="sec-설비심화">
+  <div class="section-header">차단기 종류</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-switch"></i> 차단기 (CB) 비교</div>
+    <table>
+      <tr><td>OCB (유입차단기)</td><td>절연유로 아크 소호, 대용량</td></tr>
+      <tr><td>ABB (공기차단기)</td><td>압축공기로 아크 소호, 초고압</td></tr>
+      <tr><td>VCB (진공차단기)</td><td>진공 중 아크 소호, 유지보수 용이</td></tr>
+      <tr><td>GCB (가스차단기)</td><td>SF₆ 가스, 소형 고성능</td></tr>
+      <tr><td>MCCB (배선용차단기)</td><td>저압 과부하·단락 보호</td></tr>
+      <tr><td>ACB (기중차단기)</td><td>대기 중 아크 소호, 저압 대전류</td></tr>
+    </table>
+  </div>
+  <div class="section-header">개폐기 종류</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-toggle-right"></i> 개폐기 (Switch) 종류</div>
+    <table>
+      <tr><td>DS (단로기)</td><td>무부하 상태에서 회로 개방 (아크 소호 능력 없음)</td></tr>
+      <tr><td>LS (부하개폐기)</td><td>부하전류 개폐 가능</td></tr>
+      <tr><td>LBS (부하개폐기+퓨즈)</td><td>부하전류 개폐 + 단락 보호</td></tr>
+      <tr><td>PAS (자동개폐기)</td><td>수용가 인입구, 자동 재폐로</td></tr>
+      <tr><td>ASS (자동고장구분개폐기)</td><td>고장 구간 자동 분리</td></tr>
+      <tr><td>리클로저</td><td>자동 재폐로 3회 후 영구 개방</td></tr>
+    </table>
+  </div>
+  <div class="section-header">보호계전기</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-shield"></i> 보호계전기 종류</div>
+    <table>
+      <tr><td>OCR (과전류계전기)</td><td>과전류 검출, 단락·과부하 보호</td></tr>
+      <tr><td>OVR (과전압계전기)</td><td>이상 과전압 검출</td></tr>
+      <tr><td>UVR (부족전압계전기)</td><td>전압 강하 검출</td></tr>
+      <tr><td>OCGR (지락과전류계전기)</td><td>지락 전류 검출</td></tr>
+      <tr><td>SGR (선택지락계전기)</td><td>지락 회선 선택 검출</td></tr>
+      <tr><td>부흘츠 계전기</td><td>변압기 내부 고장 검출</td></tr>
+      <tr><td>비율차동계전기</td><td>변압기·발전기 내부 단락 검출</td></tr>
+    </table>
+  </div>
+  <div class="section-header">수변전 설비 순서</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-arrow-right"></i> 수전 순서 암기</div>
+    <div class="tag-list" style="flex-direction:column;gap:4px">
+      <div style="font-size:13px;color:#1a1a1a">인입선 → DS(단로기) → LA(피뢰기) → MOF(계기용변성기) → DS → VCB → TR(변압기) → MCCB → 부하</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 공구·측정기기 ===== -->
+<div class="section" id="sec-공구측정">
+  <div class="section-header">전기 공사 공구</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-tools"></i> 전선 작업 공구</div>
+    <table>
+      <tr><td>와이어 스트리퍼</td><td>전선 피복 벗기기</td></tr>
+      <tr><td>롱노즈 플라이어</td><td>가는 전선 구부리기·잡기</td></tr>
+      <tr><td>니퍼</td><td>전선 절단</td></tr>
+      <tr><td>펜치</td><td>전선 절단·구부리기</td></tr>
+      <tr><td>압착펜치</td><td>압착 슬리브·단자 압착</td></tr>
+      <tr><td>토크렌치</td><td>규정 토크로 볼트 체결</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-tools"></i> 전선관 작업 공구</div>
+    <table>
+      <tr><td>파이프 커터</td><td>금속관 절단</td></tr>
+      <tr><td>파이프 렌치</td><td>금속관 체결·분리</td></tr>
+      <tr><td>파이프 벤더</td><td>금속관 구부리기</td></tr>
+      <tr><td>리머</td><td>절단 후 관 내부 버 제거</td></tr>
+      <tr><td>오스터</td><td>금속관 나사 내기</td></tr>
+      <tr><td>홀소</td><td>박스·패널 구멍 뚫기</td></tr>
+    </table>
+  </div>
+  <div class="section-header">측정 기기</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-device-analytics"></i> 측정 기기 종류</div>
+    <table>
+      <tr><td>멀티미터 (테스터)</td><td>전압·전류·저항 측정</td></tr>
+      <tr><td>메거 (절연저항계)</td><td>절연저항 측정 (500V·1000V)</td></tr>
+      <tr><td>어스테스터 (접지저항계)</td><td>접지저항 측정</td></tr>
+      <tr><td>클램프미터</td><td>전선 끊지 않고 전류 측정</td></tr>
+      <tr><td>검전기</td><td>전압 유무 확인 (활선 여부)</td></tr>
+      <tr><td>오실로스코프</td><td>파형 관찰·주파수·위상 측정</td></tr>
+      <tr><td>전력계 (와트미터)</td><td>유효전력 측정</td></tr>
+      <tr><td>역률계</td><td>역률(cosθ) 측정</td></tr>
+      <tr><td>회로시험기</td><td>도통 시험</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-alert-circle"></i> 측정 시 주의사항</div>
+    <table>
+      <tr><td>메거 사용</td><td>반드시 전원 차단 후 측정</td></tr>
+      <tr><td>전류 측정</td><td>직렬 연결 (저항 최소)</td></tr>
+      <tr><td>전압 측정</td><td>병렬 연결 (저항 최대)</td></tr>
+      <tr><td>클램프미터</td><td>한 가닥만 집어야 정확 측정</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 시퀀스 ===== -->
+<div class="section" id="sec-시퀀스">
+  <div class="section-header">시퀀스 제어 기본</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list-check"></i> 시퀀스 제어란?</div>
+    <div class="law-block"><div class="law-title">정의</div><div class="law-body">미리 정해진 순서에 따라 제어 동작을 순차적으로 진행하는 제어 방식</div></div>
+    <table style="margin-top:.75rem">
+      <tr><td>유접점 방식</td><td>릴레이·접점 이용 (기계적 접점)</td></tr>
+      <tr><td>무접점 방식</td><td>트랜지스터·IC 이용 (전자적 스위칭)</td></tr>
+      <tr><td>PLC 방식</td><td>프로그램으로 시퀀스 제어</td></tr>
+    </table>
+  </div>
+  <div class="section-header">주요 기기</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-circuit-switch-closed"></i> 릴레이 &amp; 접촉기</div>
+    <table>
+      <tr><td>전자릴레이 (Relay)</td><td>코일 여자 → 접점 동작, 소신호 제어</td></tr>
+      <tr><td>전자접촉기 (MC)</td><td>대전류 부하 개폐, 전동기 기동·정지</td></tr>
+      <tr><td>열동계전기 (THR)</td><td>과부하 전류 → 바이메탈 동작 → 차단</td></tr>
+      <tr><td>보조계전기 (AX)</td><td>신호 증폭·지연, 다수 접점 필요시</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-clock"></i> 타이머 종류</div>
+    <table>
+      <tr><td>ON 딜레이 타이머</td><td>코일 ON 후 설정 시간 경과 → 접점 동작</td></tr>
+      <tr><td>OFF 딜레이 타이머</td><td>코일 OFF 후 설정 시간 경과 → 접점 복귀</td></tr>
+      <tr><td>순시 타이머</td><td>코일 ON/OFF와 동시에 접점 동작</td></tr>
+      <tr><td>플리커 릴레이</td><td>ON/OFF 반복 (경보 표시등 등)</td></tr>
+    </table>
+  </div>
+  <div class="section-header">기본 회로</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-circuit-ground"></i> 기본 제어 회로</div>
+    <table>
+      <tr><td>자기유지 회로</td><td>기동 버튼 놓아도 동작 유지 (MC 보조 a접점 병렬)</td></tr>
+      <tr><td>인터록 회로</td><td>두 회로 동시 동작 방지 (b접점 직렬)</td></tr>
+      <tr><td>순차 기동 회로</td><td>먼저 기동한 기기의 a접점으로 다음 기동</td></tr>
+      <tr><td>Y-Δ 기동 회로</td><td>타이머로 Y→Δ 전환, 기동전류 감소</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-point"></i> 접점 기호 암기</div>
+    <div class="tag-list">
+      <span class="tag tag-green">a접점 (NO) — 평상시 열림, 동작시 닫힘</span>
+      <span class="tag tag-red">b접점 (NC) — 평상시 닫힘, 동작시 열림</span>
+      <span class="tag tag-blue">c접점 (전환) — a+b 동시 보유</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 숫자암기 ===== -->
+<div class="section" id="sec-숫자암기">
+  <div class="card">
+    <div class="card-title"><i class="ti ti-123"></i> 전압 구분</div>
+    <div class="num-item"><span class="num-key">저압 DC</span><span class="num-val">1.5kV 이하</span></div>
+    <div class="num-item"><span class="num-key">저압 AC</span><span class="num-val">1kV 이하</span></div>
+    <div class="num-item"><span class="num-key">고압 (DC·AC)</span><span class="num-val">7kV 이하</span></div>
+    <div class="num-item"><span class="num-key">특고압</span><span class="num-val">7kV 초과</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-ruler"></i> 공사 기준</div>
+    <div class="num-item"><span class="num-key">금속관 지지점</span><span class="num-val">2m 이하</span></div>
+    <div class="num-item"><span class="num-key">PVC관 지지점</span><span class="num-val">1.5m 이하</span></div>
+    <div class="num-item"><span class="num-key">덕트 지지점</span><span class="num-val">3m 이하</span></div>
+    <div class="num-item"><span class="num-key">트위스트 접속</span><span class="num-val">6mm² 이하</span></div>
+    <div class="num-item"><span class="num-key">브리타니아 접속</span><span class="num-val">10mm² 이상</span></div>
+    <div class="num-item"><span class="num-key">금속관 콘크리트 두께</span><span class="num-val">1.2mm 이상</span></div>
+    <div class="num-item"><span class="num-key">PVC관 두께</span><span class="num-val">2mm 이상</span></div>
+    <div class="num-item"><span class="num-key">금속덕트 폭</span><span class="num-val">40mm 이상</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-shield-lock"></i> 접지 &amp; 절연</div>
+    <div class="num-item"><span class="num-key">접지극 매설</span><span class="num-val">75cm 이상</span></div>
+    <div class="num-item"><span class="num-key">피뢰기 접지저항</span><span class="num-val">10Ω 이하</span></div>
+    <div class="num-item"><span class="num-key">ELB 감도전류</span><span class="num-val">30mA 이하</span></div>
+    <div class="num-item"><span class="num-key">ELB 설치 기준</span><span class="num-val">50V 초과</span></div>
+    <div class="num-item"><span class="num-key">SELV/PELV 절연저항</span><span class="num-val">0.5MΩ 이상</span></div>
+    <div class="num-item"><span class="num-key">500V 이하 절연저항</span><span class="num-val">1.0MΩ 이상</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-math-function"></i> 최우선 공식 12선</div>
+    <div class="num-item"><span class="num-key">옴의 법칙</span><span class="num-val">I = V/R</span></div>
+    <div class="num-item"><span class="num-key">줄의 법칙</span><span class="num-val">H = I²Rt</span></div>
+    <div class="num-item"><span class="num-key">전력</span><span class="num-val">P = VI = I²R</span></div>
+    <div class="num-item"><span class="num-key">정전용량</span><span class="num-val">Q = CV</span></div>
+    <div class="num-item"><span class="num-key">쿨롱의 법칙</span><span class="num-val">F = kQ1Q2/r²</span></div>
+    <div class="num-item"><span class="num-key">유도 리액턴스</span><span class="num-val">XL = 2πfL</span></div>
+    <div class="num-item"><span class="num-key">용량 리액턴스</span><span class="num-val">XC = 1/2πfC</span></div>
+    <div class="num-item"><span class="num-key">동기속도</span><span class="num-val">Ns = 120f/p</span></div>
+    <div class="num-item"><span class="num-key">권수비</span><span class="num-val">a = N1/N2 = V1/V2</span></div>
+    <div class="num-item"><span class="num-key">어드미턴스</span><span class="num-val">Y = 1/Z</span></div>
+    <div class="num-item"><span class="num-key">조도</span><span class="num-val">E = I/R²·cosθ</span></div>
+    <div class="num-item"><span class="num-key">소요 등수</span><span class="num-val">N = EAD/FU</span></div>
+  </div>
+</div>
+
+<!-- ===== 벼락치기 ===== -->
+<div class="section" id="sec-벼락치기">
+  <div class="card">
+    <div class="card-title"><i class="ti ti-rocket"></i> 하루 전 벼락치기 순서</div>
+    <div>
+      <div class="step-item"><div class="step-num">1</div><div><strong>전압 구분 KEC</strong> — 직류 1.5 / 교류 1 / 고압 7</div></div>
+      <div class="step-item"><div class="step-num">2</div><div><strong>전선 색상 & 약호</strong> — 갈검회 파 녹노 / OW·DV·VV·CV</div></div>
+      <div class="step-item"><div class="step-num">3</div><div><strong>접지 & 절연저항 & ELB & 피뢰기</strong></div></div>
+      <div class="step-item"><div class="step-num">4</div><div><strong>옴의 법칙 & 줄의 법칙</strong></div></div>
+      <div class="step-item"><div class="step-num">5</div><div><strong>역률·유효·무효·피상전력</strong> — cosθ = P/S</div></div>
+      <div class="step-item"><div class="step-num">6</div><div><strong>변압기 손실 & 보호장치</strong> — 철손/동손/콘서베이터/부흘츠</div></div>
+      <div class="step-item"><div class="step-num">7</div><div><strong>동기속도 공식</strong> — Ns = 120f/p</div></div>
+      <div class="step-item"><div class="step-num">8</div><div><strong>유도전동기</strong> — 슬립 & Y-Δ 기동</div></div>
+      <div class="step-item"><div class="step-num">9</div><div><strong>차단기·개폐기 종류</strong> — VCB·GCB·MCCB / DS·LBS·PAS</div></div>
+      <div class="step-item"><div class="step-num">10</div><div><strong>조명 공식</strong> — E, I, F, K, N</div></div>
+      <div class="step-item"><div class="step-num">11</div><div><strong>자성체 분류</strong> — 철니코 암기!</div></div>
+      <div class="step-item"><div class="step-num">12</div><div><strong>시퀀스 기본</strong> — a/b접점, 자기유지, 인터록</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-alert-triangle"></i> 자주 헷갈리는 것</div>
+    <table>
+      <tr><td>직렬공진</td><td>임피던스 <strong>최소</strong>, 전류 최대</td></tr>
+      <tr><td>병렬공진</td><td>임피던스 <strong>최대</strong>, 전류 최소</td></tr>
+      <tr><td>철손 방지 — 와류손</td><td>성층철심</td></tr>
+      <tr><td>철손 방지 — 히스테리시스</td><td>규소강판</td></tr>
+      <tr><td>Y-Δ 기동</td><td>기동전류 1/3로 감소</td></tr>
+      <tr><td>PVC 지지점</td><td>1.5m (금속관 2m보다 짧다)</td></tr>
+      <tr><td>DS (단로기)</td><td>무부하 상태에서만 개방 가능</td></tr>
+      <tr><td>Y결선 선간전압</td><td>√3 × 상전압</td></tr>
+      <tr><td>Δ결선 선전류</td><td>√3 × 상전류</td></tr>
+      <tr><td>a접점</td><td>평상시 열림 (NO)</td></tr>
+      <tr><td>b접점</td><td>평상시 닫힘 (NC)</td></tr>
+      <tr><td>최대효율 조건</td><td>철손 = 동손</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 예상문제 ===== -->
+<div class="section" id="sec-퀴즈">
+  <div id="quiz-score" class="quiz-score" style="display:none"></div>
+  <div id="quiz-container"></div>
+  <button class="quiz-reset" id="quiz-reset-btn" onclick="initQuiz()" style="display:none">🔄 다시 풀기</button>
+</div>
+
+</div><!-- .wrap -->
+
+<script>
+function show(id, el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+const questions = [
+  {q:"저압의 교류 전압 기준은?", opts:["600V 이하","750V 이하","1kV 이하","1.5kV 이하"], ans:2, exp:"KEC 기준: 저압 AC는 1kV 이하, DC는 1.5kV 이하"},
+  {q:"강자성체에 해당하는 금속은?", opts:["알루미늄","구리","니켈","테플론"], ans:2, exp:"강자성체 = 철, 니켈, 코발트 (철니코 암기!)"},
+  {q:"변압기 철손 중 와류손 방지 방법은?", opts:["규소강판 사용","성층철심 사용","콘서베이터 설치","부흘츠 계전기 설치"], ans:1, exp:"와류손→성층철심, 히스테리시스손→규소강판"},
+  {q:"동기속도 공식에서 극수가 4, 주파수가 60Hz일 때 동기속도는?", opts:["900rpm","1200rpm","1500rpm","1800rpm"], ans:3, exp:"Ns = 120×60/4 = 1800rpm"},
+  {q:"유도전동기 Y-Δ 기동 시 기동전류는 전전압 기동의 몇 배인가?", opts:["1/√3 배","1/2 배","1/3 배","1/4 배"], ans:2, exp:"Y-Δ 기동: 기동전류 1/3로 감소"},
+  {q:"접지극 매설 깊이 기준은?", opts:["50cm 이상","60cm 이상","75cm 이상","100cm 이상"], ans:2, exp:"접지극은 지하 75cm 이상 매설"},
+  {q:"ELB(누전차단기) 정격감도전류 기준은?", opts:["15mA 이하","20mA 이하","30mA 이하","50mA 이하"], ans:2, exp:"ELB 정격감도전류: 30mA 이하"},
+  {q:"직렬공진 시 임피던스는?", opts:["최대","최소","무한대","0"], ans:1, exp:"직렬공진: 임피던스 최소, 전류 최대"},
+  {q:"전선 색상에서 N선(중성선)의 색은?", opts:["갈색","회색","파란색","녹색-노란색"], ans:2, exp:"N(중성선): 파란색 / PE(접지): 녹색-노란색"},
+  {q:"무부하 상태에서만 회로를 개방할 수 있는 개폐기는?", opts:["LBS","VCB","DS(단로기)","ACB"], ans:2, exp:"DS(단로기)는 아크 소호 능력이 없어 반드시 무부하 상태에서만 조작"},
+  {q:"변압기 최대효율 조건은?", opts:["철손 > 동손","철손 < 동손","철손 = 동손","동손 = 0"], ans:2, exp:"최대효율 조건: 철손(무부하손) = 동손(부하손)"},
+  {q:"PVC 합성수지관 지지점 간격 기준은?", opts:["1.0m 이하","1.5m 이하","2.0m 이하","2.5m 이하"], ans:1, exp:"PVC관: 1.5m 이하 / 금속관: 2m 이하"},
+  {q:"3상 Y결선에서 선간전압과 상전압의 관계는?", opts:["선간전압 = 상전압","선간전압 = √3 × 상전압","선간전압 = 3 × 상전압","선간전압 = 상전압 / √3"], ans:1, exp:"Y결선: 선간전압 = √3 × 상전압, 선전류 = 상전류"},
+  {q:"a접점(NO접점)의 의미는?", opts:["평상시 닫힘, 동작시 열림","평상시 열림, 동작시 닫힘","항상 닫힘","항상 열림"], ans:1, exp:"a접점(NO: Normally Open): 평상시 열림, 동작시 닫힘"},
+  {q:"역률 cosθ를 올바르게 나타낸 것은?", opts:["무효전력/피상전력","유효전력/피상전력","피상전력/유효전력","유효전력/무효전력"], ans:1, exp:"cosθ = P(유효전력)/S(피상전력) = R/Z"},
+  {q:"전선 약호 CV의 의미는?", opts:["옥외용 비닐절연전선","인입용 비닐절연전선","가교폴리에틸렌 비닐시스 케이블","비닐절연 비닐시스 케이블"], ans:2, exp:"CV: 가교폴리에틸렌(Cross-linked polyethylene) 비닐시스 케이블"},
+  {q:"자기유지 회로에서 동작을 유지시키는 방법은?", opts:["b접점 직렬 연결","a접점 병렬 연결","타이머 직렬 연결","인터록 회로 적용"], ans:1, exp:"자기유지: MC의 보조 a접점을 기동 버튼과 병렬로 연결"},
+  {q:"메거(절연저항계) 사용 시 주의사항으로 옳은 것은?", opts:["전원 투입 상태에서 측정","부하 연결 후 측정","반드시 전원 차단 후 측정","AC 전원으로 측정"], ans:2, exp:"메거 측정 시 반드시 전원 차단 후 측정 (고전압 발생으로 위험)"},
+  {q:"피뢰기(LA)의 접지저항 기준은?", opts:["5Ω 이하","10Ω 이하","20Ω 이하","100Ω 이하"], ans:1, exp:"피뢰기(LA): 접지저항 10Ω 이하, 변전소 인입구 설치"},
+  {q:"트위스트 접속을 사용할 수 있는 전선의 최대 굵기는?", opts:["4mm² 이하","6mm² 이하","10mm² 이하","16mm² 이하"], ans:1, exp:"트위스트 접속: 6mm² 이하 / 브리타니아 접속: 10mm² 이상"},
+];
+
+let answered = 0, correct = 0;
+
+function initQuiz(){
+  answered = 0; correct = 0;
+  document.getElementById('quiz-score').style.display='none';
+  document.getElementById('quiz-reset-btn').style.display='none';
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = '';
+  const shuffled = [...questions].sort(()=>Math.random()-0.5).slice(0,15);
+  shuffled.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.dataset.ans = item.ans;
+    div.dataset.answered = '0';
+    div.innerHTML = `<div class="quiz-q"><span class="qnum">Q${i+1}</span>${item.q}</div>
+      <div class="quiz-opts">${item.opts.map((o,j)=>`<button class="quiz-opt" onclick="answer(this,${j},${item.ans},'${item.exp.replace(/'/g,"&#39;")}',this.closest('.quiz-item'))">${o}</button>`).join('')}</div>
+      <div class="quiz-feedback" id="fb${i}">${item.exp}</div>`;
+    c.appendChild(div);
+  });
+}
+
+function answer(btn, chosen, ans, exp, item){
+  if(item.dataset.answered === '1') return;
+  item.dataset.answered = '1';
+  answered++;
+  const opts = item.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents='none');
+  opts[ans].classList.add('correct');
+  if(chosen !== ans) btn.classList.add('wrong');
+  else correct++;
+  const fb = item.querySelector('.quiz-feedback');
+  fb.classList.add('show');
+  if(answered === document.querySelectorAll('.quiz-item').length){
+    const sc = document.getElementById('quiz-score');
+    sc.textContent = `🎯 ${answered}문제 중 ${correct}개 정답! (${Math.round(correct/answered*100)}점)`;
+    sc.style.display='block';
+    document.getElementById('quiz-reset-btn').style.display='block';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initQuiz);
+document.getElementById('sec-퀴즈').addEventListener('click', function(){}, {once:false});
+window.addEventListener('load', initQuiz);
+</script>
+</body>
+</html>
